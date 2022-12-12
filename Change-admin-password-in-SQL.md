@@ -1,0 +1,1 @@
+The following SQL will change the **admin** password to **odoo**

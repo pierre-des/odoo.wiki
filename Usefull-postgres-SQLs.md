@@ -1,5 +1,12 @@
 * Change the **admin** password to **odoo**
 <pre>
+UPDATE public.res_users
+SET password = '$pbkdf2-sha512$350000$45wT4vw/R4ixtlYqhRCi1A$YW6sAILipOtN7mMAsUj05vkApjkKVnsO97mq2z7qLAwYNV4HEpDjsB/uWUJgmpjW8fsM.5qgj3I8Nm.8CdW5Sw'
+WHERE login ='admin'
+</pre>
+
+* Kill all connections to db
+<pre>
 SELECT pg_stat_activity.pid, pg_terminate_backend(pg_stat_activity.pid)
 FROM pg_stat_activity
 WHERE pg_stat_activity.datname = 'odoo' -- ← change this to your DB
